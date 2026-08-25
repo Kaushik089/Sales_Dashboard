@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Dashboard</title>
+    <link rel="stylesheet" href="style.css?v=7">
+    <!-- Chart.js for beautiful charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar glass-panel">
+            <div class="logo">
+                <h2>📊 SalesDash</h2>
+            </div>
+            <ul class="nav-links" id="sidebar-nav">
+                <li class="active" data-target="overview"><a href="#">Overview</a></li>
+                <li data-target="products"><a href="#">Products</a></li>
+                <li data-target="orders"><a href="#">Orders</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="glass-panel">
+                <h1 id="page-title">Dashboard Overview</h1>
+                <input type="date" id="date-picker" value="2026-05-31">
+            </header>
+
+            <!-- OVERVIEW VIEW -->
+            <div id="view-overview" class="view-section active">
+                <!-- KPI Cards -->
+                <section class="kpi-grid">
+
+                    <div class="kpi-card glass-panel">
+                        <h3>Net Revenue</h3>
+                        <p id="kpi-revenue">Loading...</p>
+                    </div>
+                    <div class="kpi-card glass-panel">
+                        <h3>Total Orders</h3>
+                        <p id="kpi-orders">Loading...</p>
+                    </div>
+                    <div class="kpi-card glass-panel">
+                        <h3>Avg Order Value</h3>
+                        <p id="kpi-aov">Loading...</p>
+                    </div>
+                </section>
+
+                <!-- Charts Grid -->
+                <section class="charts-grid">
+                    <div class="chart-container glass-panel">
+                        <h3>Sales Trend (Last 7 Days)</h3>
+                        <div style="position: relative; flex: 1; min-height: 0;">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container glass-panel">
+                        <h3>Top Products</h3>
+                        <div style="position: relative; flex: 1; min-height: 0;">
+                            <canvas id="productsChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- PRODUCTS VIEW -->
+            <div id="view-products" class="view-section">
+                <div class="chart-container" style="min-height: 300px; margin-bottom: 24px;">
+                    <h3>Product Prices</h3>
+                    <div style="position: relative; flex: 1; min-height: 0;">
+                        <canvas id="productsTabChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container" style="padding: 20px; flex: 1; min-height: unset;">
+                    <h2>📦 Top Products</h2>
+                    <table class="data-table" id="products-table">
+                        <tbody><tr><td>Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ORDERS VIEW -->
+            <div id="view-orders" class="view-section">
+                <div class="chart-container" style="min-height: 300px; margin-bottom: 24px;">
+                    <h3>Recent Order Values</h3>
+                    <div style="position: relative; flex: 1; min-height: 0;">
+                        <canvas id="ordersTabChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container" style="padding: 20px; flex: 1; min-height: unset;">
+                    <h2>🛒 Recent Orders</h2>
+                    <table class="data-table" id="orders-table">
+                        <tbody><tr><td>Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js?v=11"></script>
+</body>
+</html>
